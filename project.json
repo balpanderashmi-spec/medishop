@@ -1,0 +1,20 @@
+{
+  "overview": "MediShop is a modern medical pharmacy web platform where patients can browse medicines, upload prescriptions for review, and track their orders — while pharmacists and admins manage inventory, review prescriptions, and process orders through a dedicated dashboard.",
+  "features": [
+    "Browse and search a product catalog of medicines by category",
+    "Upload or capture prescription photos with camera for pharmacist review",
+    "Patient order history and prescription status tracking",
+    "Pharmacist/admin dashboard for prescription review and inventory management",
+    "Secure login via Internet Identity with role-based access control",
+    "Modern healthcare design with blue and green color palette"
+  ],
+  "category": "health",
+  "tags": [
+    "medical",
+    "pharmacy",
+    "healthcare",
+    "prescription",
+    "e-commerce"
+  ],
+  "last_updated": "2026-04-19T13:07:54.931Z"
+}

@@ -1,0 +1,104 @@
+type Timestamp = int;
+type ProductId = nat;
+type ProductCategory = 
+ variant {
+   medicalSupply;
+   medication;
+   other;
+   vitamin;
+ };
+type Product = 
+ record {
+   category: ProductCategory;
+   description: text;
+   id: ProductId;
+   imageUrl: text;
+   name: text;
+   price: nat;
+   requiresPrescription: bool;
+   stock: nat;
+ };
+type PrescriptionStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type PrescriptionId = nat;
+type Prescription = 
+ record {
+   id: PrescriptionId;
+   imageData: blob;
+   notes: text;
+   patientId: principal;
+   reviewedAt: opt Timestamp;
+   reviewedBy: opt principal;
+   status: PrescriptionStatus;
+   submittedAt: Timestamp;
+ };
+type OrderStatus = 
+ variant {
+   completed;
+   pending;
+   processing;
+   ready;
+ };
+type OrderItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+   unitPrice: nat;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   id: OrderId;
+   items: vec OrderItem;
+   patientId: principal;
+   prescriptionId: opt PrescriptionId;
+   status: OrderStatus;
+   totalAmount: nat;
+ };
+type CreateOrderItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+ };
+service : {
+  addAdmin: (newAdmin: principal) -> ();
+  addProduct: (name: text, category: ProductCategory, description: text,
+   price: nat, stock: nat, imageUrl: text, requiresPrescription: bool) ->
+   (Product);
+  createOrder: (items: vec CreateOrderItem, prescriptionId:
+   opt PrescriptionId) -> (Order);
+  deleteProduct: (id: ProductId) -> (bool);
+  /// Admin dashboard statistics.
+  getAdminStats: () ->
+   (record {
+      pendingPrescriptions: nat;
+      totalOrders: nat;
+      totalProducts: nat;
+    }) query;
+  getMyOrders: () -> (vec Order) query;
+  getMyPrescriptions: () -> (vec Prescription) query;
+  getOrder: (id: OrderId) -> (opt Order) query;
+  getPrescription: (id: PrescriptionId) -> (opt Prescription) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  /// Called once after deployment to register the deployer as admin and seed sample data.
+  initialize: () -> ();
+  isAdmin: () -> (bool) query;
+  listAdmins: () -> (vec principal) query;
+  listAllOrders: () -> (vec Order) query;
+  listAllPrescriptions: () -> (vec Prescription) query;
+  listProducts: () -> (vec Product) query;
+  removeAdmin: (adminToRemove: principal) -> ();
+  submitPrescription: (imageData: blob, notes: text) -> (Prescription);
+  updateOrderStatus: (id: OrderId, status: OrderStatus) -> (opt Order);
+  updatePrescriptionStatus: (id: PrescriptionId, status:
+   PrescriptionStatus) -> (opt Prescription);
+  /// Called once after deployment to register the deployer as admin and seed sample data.
+  updateProduct: (id: ProductId, name: text, category: ProductCategory,
+   description: text, price: nat, stock: nat, imageUrl: text,
+   requiresPrescription: bool) -> (opt Product);
+}
